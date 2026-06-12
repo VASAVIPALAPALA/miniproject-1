@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Expense Tracker</title>
+
+<link rel="stylesheet" href="style.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="https://unpkg.com/tesseract.js@5/dist/tesseract.min.js"></script>
+
+</head>
+
+<body>
+
+<div class="money-bg"></div>
+
+<div class="container">
+
+<h1>💰 Smart Expense Tracker Pro</h1>
+
+<div class="dashboard">
+
+<div class="card">
+<h3>Total Expense</h3>
+<p id="totalExpense">₹0</p>
+</div>
+
+<div class="card">
+<h3>Total Transactions</h3>
+<p id="transactions">0</p>
+</div>
+
+<div class="card">
+<h3>Income</h3>
+<p id="Income">₹0</p>
+</div>
+</div>
+
+<div class="form-section">
+
+<input
+id="title"
+placeholder="Expense Title">
+
+<input
+id="amount"
+type="number"
+placeholder="Amount">
+
+<select id="category">
+
+
+<option>Income</option>
+<option>Expense</option>
+
+</select>
+
+<input id="date" type="date">
+
+<button onclick="addtransactions()">
+Add Transaction
+</button>
+
+
+<button onclick="speakDashboard()">🔊 Speak Dashboard</button>
+<button onclick="stopSpeech()">🛑 Stop Voice</button>
+
+
+
+
+
+
+
+
+</div>
+
+<div class="tools">
+
+<input
+id="search"
+placeholder="Search"
+onkeyup="searchExpense()">
+
+<select
+id="filter"
+onchange="filterExpense()">
+
+<option>All</option>
+<option>Food</option>
+<option>Travel</option>
+<option>Shopping</option>
+
+</select>
+
+<button onclick="undoDelete()">
+Undo
+</button>
+
+<button onclick="exportCSV()">
+Export CSV
+</button>
+
+<button onclick="toggleTheme()">
+Dark Mode
+</button>
+
+</div>
+
+<div class="receipt-box">
+
+<input
+type="file"
+id="receipt"
+accept="image/*">
+
+<button onclick="scanReceipt()">
+Scan Receipt
+</button>
+
+<img id="preview">
+
+</div>
+
+<table>
+
+<thead>
+
+<tr>
+<th>ID</th>
+<th>Title</th>
+<th>Amount</th>
+<th>Category</th>
+<th>Date</th>
+<th>Receipt</th>
+<th>Action</th>
+</tr>
+
+</thead>
+
+<tbody id="expenseTable"></tbody>
+
+</table>
+
+<div class="chart-box">
+
+<canvas id="expenseChart"></canvas>
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
